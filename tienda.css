@@ -1,0 +1,1578 @@
+/* =========================================================
+   NEXORATECH - ESTILOS DE LA TIENDA Y EL CARRITO
+   Archivo: tienda.css
+   Usa las mismas variables de color de estilos.css.
+========================================================= */
+
+
+/* =========================================================
+   1. AJUSTES GENERALES
+========================================================= */
+
+/* Asegura que todo lo que tenga el atributo hidden quede oculto,
+   aunque otra regla le haya puesto display: grid o flex */
+[hidden] {
+    display: none !important;
+}
+
+.seccion-tienda {
+    padding-top: 48px;
+}
+
+.aviso-demo {
+    margin: 0 0 18px;
+    color: var(--color-texto-suave);
+    font-size: 0.82rem;
+    text-align: center;
+}
+
+
+/* =========================================================
+   2. ÍCONO DEL CARRITO EN EL ENCABEZADO
+========================================================= */
+
+.navegacion {
+    margin-left: auto;
+}
+
+.enlace-carrito {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid rgba(86, 197, 255, 0.45);
+    border-radius: 12px;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.05);
+    transition:
+        background-color var(--transicion),
+        border-color var(--transicion);
+}
+
+.enlace-carrito svg {
+    width: 22px;
+    height: 22px;
+}
+
+.enlace-carrito:hover,
+.enlace-carrito:focus-visible {
+    border-color: var(--color-secundario);
+    background: rgba(86, 197, 255, 0.12);
+    outline: none;
+}
+
+/* El numerito con la cantidad de productos */
+.contador-carrito {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 21px;
+    height: 21px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--color-primario), var(--color-violeta));
+    box-shadow: 0 0 10px rgba(86, 197, 255, 0.6);
+    font-size: 0.72rem;
+    font-weight: 900;
+}
+
+.contador-carrito.vacio {
+    display: none;
+}
+
+.contador-carrito.salto {
+    animation: salto-contador 0.45s ease;
+}
+
+@keyframes salto-contador {
+    50% {
+        transform: scale(1.35);
+    }
+}
+
+
+/* =========================================================
+   3. ENLACE "VER PRODUCTO" EN LA GALERÍA
+========================================================= */
+
+.enlace-producto {
+    flex-shrink: 0;
+    padding: 6px 12px;
+    border: 1px solid rgba(86, 197, 255, 0.40);
+    border-radius: 999px;
+    color: var(--color-secundario);
+    font-size: 0.82rem;
+    transition:
+        color var(--transicion),
+        background-color var(--transicion);
+}
+
+.enlace-producto:hover,
+.enlace-producto:focus-visible {
+    color: #ffffff;
+    background: var(--color-primario);
+    outline: none;
+}
+
+
+/* =========================================================
+   4. PÁGINA DE PRODUCTO
+========================================================= */
+
+/* Ruta: Inicio / Productos / Nombre */
+.migas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 30px;
+    color: var(--color-texto-suave);
+    font-size: 0.9rem;
+}
+
+.migas a {
+    transition: color var(--transicion);
+}
+
+.migas a:hover,
+.migas a:focus-visible {
+    color: var(--color-secundario);
+    outline: none;
+}
+
+.migas-actual {
+    color: var(--color-texto);
+    font-weight: 700;
+}
+
+.detalle-producto {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: start;
+    gap: 56px;
+}
+
+.detalle-imagen {
+    position: sticky;
+    top: calc(var(--altura-encabezado) + 24px);
+    overflow: hidden;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-grande);
+    background: var(--color-superficie);
+    box-shadow: var(--sombra-fuerte), var(--brillo-azul);
+}
+
+.detalle-imagen img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.detalle-nombre {
+    margin: 18px 0 12px;
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: -0.045em;
+}
+
+.detalle-precio {
+    width: fit-content;
+    margin-bottom: 18px;
+    font-size: 2.1rem;
+    font-weight: 900;
+}
+
+.detalle-precio small {
+    font-size: 1rem;
+}
+
+.detalle-descripcion {
+    color: var(--color-texto-suave);
+    font-size: 1.05rem;
+}
+
+.detalle-caracteristicas {
+    display: grid;
+    gap: 10px;
+    margin: 24px 0 28px;
+}
+
+.detalle-caracteristicas li {
+    display: flex;
+    gap: 10px;
+}
+
+.detalle-caracteristicas li::before {
+    content: "✓";
+    color: var(--color-secundario);
+    font-weight: 900;
+}
+
+.detalle-compra {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.boton-agregar {
+    flex: 1 1 200px;
+    border: 0;
+}
+
+.boton-comprar-ahora {
+    width: 100%;
+    margin-top: 14px;
+}
+
+.mensaje-agregado {
+    margin: 16px 0 0;
+    color: #6ce9a6;
+    font-weight: 700;
+}
+
+.mensaje-agregado:empty {
+    display: none;
+}
+
+.mensaje-agregado a {
+    color: var(--color-secundario);
+    text-decoration: underline;
+}
+
+.detalle-garantias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--color-borde);
+    color: var(--color-texto-suave);
+    font-size: 0.88rem;
+}
+
+.detalle-garantias li::before {
+    content: "•";
+    margin-right: 8px;
+    color: var(--color-secundario);
+}
+
+
+/* ---------- Selector de cantidad (producto y carrito) ---------- */
+
+.selector-cantidad {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--color-borde);
+    border-radius: 12px;
+    background: #0a1226;
+}
+
+.boton-cantidad {
+    width: 42px;
+    height: 48px;
+    border: 0;
+    color: #ffffff;
+    background: transparent;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: color var(--transicion);
+}
+
+.boton-cantidad:hover,
+.boton-cantidad:focus-visible {
+    color: var(--color-secundario);
+    outline: none;
+}
+
+.cantidad-actual {
+    min-width: 32px;
+    font-weight: 800;
+    text-align: center;
+}
+
+
+/* ---------- Tarjetas de "También te puede interesar" ---------- */
+
+.relacionados-contenedor {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.tarjeta-producto {
+    overflow: hidden;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-medio);
+    background: var(--color-superficie);
+    box-shadow: var(--sombra-suave);
+    transition:
+        transform var(--transicion),
+        border-color var(--transicion),
+        box-shadow var(--transicion);
+}
+
+.tarjeta-producto:hover,
+.tarjeta-producto:focus-visible {
+    transform: translateY(-6px);
+    border-color: rgba(86, 197, 255, 0.40);
+    box-shadow: var(--sombra-fuerte), var(--brillo-azul);
+    outline: none;
+}
+
+.tarjeta-producto img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.tarjeta-producto-info {
+    padding: 18px;
+}
+
+.tarjeta-producto-info span {
+    color: var(--color-secundario);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.tarjeta-producto-info h3 {
+    margin: 6px 0 8px;
+    font-size: 1.1rem;
+}
+
+.tarjeta-producto-info p {
+    margin: 0;
+    font-weight: 900;
+}
+
+
+/* =========================================================
+   5. PÁGINA DEL CARRITO
+========================================================= */
+
+.encabezado-pagina {
+    margin-bottom: 36px;
+}
+
+.encabezado-pagina h1 {
+    margin-bottom: 0;
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    letter-spacing: -0.045em;
+}
+
+/* Pasos 1, 2 y 3 de la compra */
+.pasos-compra {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: paso;
+}
+
+.paso {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 16px 7px 7px;
+    border: 1px solid var(--color-borde);
+    border-radius: 999px;
+    color: var(--color-texto-suave);
+    font-size: 0.9rem;
+    font-weight: 700;
+    counter-increment: paso;
+}
+
+/* counter() escribe el número del paso automáticamente */
+.paso::before {
+    content: counter(paso);
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    font-weight: 900;
+}
+
+.paso.activo {
+    border-color: rgba(86, 197, 255, 0.45);
+    color: #ffffff;
+}
+
+.paso.activo::before {
+    background: linear-gradient(135deg, var(--color-primario), var(--color-violeta));
+}
+
+.paso.completo::before {
+    content: "✓";
+    color: #6ce9a6;
+    background: rgba(18, 183, 106, 0.20);
+}
+
+.carrito-contenido {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    align-items: start;
+    gap: 32px;
+}
+
+/* Cada producto del carrito */
+.item-carrito {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr) auto auto auto;
+    grid-template-areas: "foto info cantidad subtotal quitar";
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 14px;
+    padding: 16px;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-medio);
+    background: var(--color-superficie);
+}
+
+.item-carrito img {
+    grid-area: foto;
+    width: 110px;
+    height: 82px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.item-info {
+    grid-area: info;
+}
+
+.item-carrito .selector-cantidad {
+    grid-area: cantidad;
+}
+
+.item-categoria {
+    color: var(--color-secundario);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.item-info h3 {
+    margin: 4px 0;
+    font-size: 1.05rem;
+}
+
+.item-info h3 a:hover,
+.item-info h3 a:focus-visible {
+    color: var(--color-secundario);
+    outline: none;
+}
+
+.item-precio {
+    margin: 0;
+    color: var(--color-texto-suave);
+    font-size: 0.9rem;
+}
+
+.item-subtotal {
+    grid-area: subtotal;
+    min-width: 110px;
+    margin: 0;
+    font-weight: 900;
+    text-align: right;
+}
+
+.item-quitar {
+    grid-area: quitar;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--color-borde);
+    border-radius: 50%;
+    color: var(--color-texto-suave);
+    background: transparent;
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+        color var(--transicion),
+        border-color var(--transicion);
+}
+
+.item-quitar:hover,
+.item-quitar:focus-visible {
+    border-color: var(--color-acento);
+    color: var(--color-acento);
+    outline: none;
+}
+
+/* Resumen con los totales */
+.resumen-compra {
+    position: sticky;
+    top: calc(var(--altura-encabezado) + 24px);
+    padding: 28px;
+    border: 1px solid rgba(86, 197, 255, 0.18);
+    border-radius: var(--radio-grande);
+    background: var(--color-superficie);
+    box-shadow: var(--sombra-fuerte);
+}
+
+.resumen-compra h2 {
+    margin-bottom: 14px;
+    font-size: 1.3rem;
+}
+
+.resumen-fila {
+    display: flex;
+    justify-content: space-between;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--color-borde);
+    color: var(--color-texto-suave);
+}
+
+.resumen-fila-total {
+    padding-top: 16px;
+    border-bottom: 0;
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 900;
+}
+
+/* Fechas probables de entrega y del servicio */
+.resumen-fechas {
+    display: grid;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 14px 16px;
+    border: 1px solid rgba(86, 197, 255, 0.25);
+    border-radius: 12px;
+    background: rgba(86, 197, 255, 0.06);
+    font-size: 0.88rem;
+}
+
+.resumen-fechas p {
+    margin: 0;
+    color: var(--color-texto-suave);
+}
+
+.resumen-fechas strong {
+    color: #ffffff;
+}
+
+.nota-envio {
+    margin: 8px 0 20px;
+    color: var(--color-texto-suave);
+    font-size: 0.84rem;
+}
+
+.boton-continuar {
+    width: 100%;
+    border: 0;
+}
+
+.enlace-seguir {
+    display: block;
+    margin-top: 16px;
+    color: var(--color-secundario);
+    font-weight: 800;
+    text-align: center;
+}
+
+.enlace-seguir:hover,
+.enlace-seguir:focus-visible {
+    color: #ffffff;
+    outline: none;
+}
+
+/* Lista corta del resumen: solo se ve en el paso 2 */
+.resumen-items {
+    display: none;
+    margin: 0 0 6px;
+    padding: 0 0 10px;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.carrito-contenido[data-paso="2"] .resumen-items {
+    display: grid;
+    gap: 8px;
+}
+
+.resumen-items li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--color-texto-suave);
+    font-size: 0.88rem;
+}
+
+
+/* ---------- Formulario de datos y pago (paso 2) ---------- */
+
+.formulario-compra {
+    padding: clamp(22px, 4vw, 36px);
+    border: 1px solid rgba(86, 197, 255, 0.18);
+    border-radius: var(--radio-grande);
+    background: var(--color-superficie);
+}
+
+.boton-volver {
+    margin-bottom: 20px;
+    padding: 0;
+    border: 0;
+    color: var(--color-secundario);
+    background: none;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.boton-volver:hover,
+.boton-volver:focus-visible {
+    color: #ffffff;
+    outline: none;
+}
+
+.bloque-compra {
+    margin: 0 0 30px;
+    padding: 0;
+    border: 0;
+}
+
+.bloque-compra legend {
+    margin-bottom: 18px;
+    padding: 0;
+    font-size: 1.25rem;
+    font-weight: 900;
+}
+
+.campo label small {
+    color: var(--color-texto-suave);
+    font-weight: 600;
+}
+
+/* Las listas desplegables con el mismo estilo que los campos */
+.campo select {
+    width: 100%;
+    font: inherit;
+    padding: 14px 15px;
+    border: 1px solid var(--color-borde);
+    border-radius: 12px;
+    color: var(--color-texto);
+    background: #0a1226;
+    outline: none;
+    cursor: pointer;
+}
+
+.campo select:focus {
+    border-color: var(--color-primario);
+    box-shadow: 0 0 0 4px rgba(23, 109, 246, 0.12);
+}
+
+.campo select.campo-invalido {
+    border-color: var(--color-acento);
+}
+
+.opciones-pago {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.opcion-pago {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    border: 1px solid var(--color-borde);
+    border-radius: 12px;
+    background: #0a1226;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        border-color var(--transicion),
+        background-color var(--transicion);
+}
+
+.opcion-pago input {
+    accent-color: var(--color-secundario);
+}
+
+/* :has() pinta la opción que tiene su radio marcado */
+.opcion-pago:has(input:checked) {
+    border-color: var(--color-secundario);
+    background: rgba(86, 197, 255, 0.08);
+}
+
+.aviso-simulacion {
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    border: 1px solid rgba(245, 166, 35, 0.35);
+    border-radius: 12px;
+    color: #fcd9a0;
+    background: rgba(245, 166, 35, 0.08);
+    font-size: 0.88rem;
+}
+
+
+/* ---------- Entrega: domicilio o recojo en tienda ---------- */
+
+.opciones-entrega {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.opcion-pago small {
+    display: block;
+    color: var(--color-texto-suave);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.nota-entrega {
+    margin: 0;
+    color: var(--color-texto-suave);
+    font-size: 0.85rem;
+}
+
+.bloque-servicios > .nota-entrega,
+.motivo-direccion {
+    margin-bottom: 16px;
+}
+
+/* Si ya no se puede pagar en el local, se explica por qué */
+.nota-pago-linea {
+    margin: -8px 0 20px;
+}
+
+.tienda-recojo {
+    display: grid;
+    gap: 4px;
+    padding: 16px 18px;
+    border: 1px solid rgba(86, 197, 255, 0.30);
+    border-radius: 12px;
+    color: var(--color-texto-suave);
+    background: rgba(86, 197, 255, 0.06);
+    font-size: 0.92rem;
+}
+
+.tienda-recojo strong {
+    color: #ffffff;
+    font-size: 1rem;
+}
+
+
+/* ---------- Agenda de servicios: una tarjeta por servicio ---------- */
+
+.lista-agendas {
+    display: grid;
+    gap: 16px;
+}
+
+.agenda-servicio {
+    padding: 18px;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-medio);
+    background: rgba(86, 197, 255, 0.03);
+}
+
+.agenda-servicio h3 {
+    margin: 0 0 14px;
+    font-size: 1.05rem;
+}
+
+.agenda-servicio h3 small {
+    color: var(--color-texto-suave);
+    font-weight: 600;
+}
+
+.opciones-modalidad {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    margin-bottom: 14px;
+}
+
+/* ---------- Calendario de servicios ---------- */
+
+.agenda-cuerpo {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.calendario {
+    padding: 16px;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-medio);
+    background: #0a1226;
+}
+
+.calendario-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.calendario-cabecera strong {
+    font-size: 1rem;
+}
+
+.calendario-flecha {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--color-borde);
+    border-radius: 50%;
+    color: var(--color-texto);
+    background: transparent;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+        border-color var(--transicion),
+        color var(--transicion);
+}
+
+.calendario-flecha:hover:not(:disabled) {
+    border-color: var(--color-secundario);
+    color: var(--color-secundario);
+}
+
+.calendario-flecha:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.calendario-semana,
+.calendario-dias {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+    text-align: center;
+}
+
+.calendario-semana {
+    margin-bottom: 6px;
+    color: var(--color-texto-suave);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.dia {
+    position: relative;
+    aspect-ratio: 1;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: var(--color-texto-suave);
+    background: transparent;
+    font: inherit;
+    font-size: 0.9rem;
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* Días que se pueden elegir */
+.dia.libre {
+    border-color: rgba(86, 197, 255, 0.25);
+    color: var(--color-texto);
+    background: rgba(86, 197, 255, 0.06);
+    font-weight: 700;
+    opacity: 1;
+    cursor: pointer;
+    transition:
+        transform var(--transicion),
+        border-color var(--transicion),
+        background-color var(--transicion);
+}
+
+.dia.libre:hover {
+    border-color: var(--color-secundario);
+    transform: translateY(-2px);
+}
+
+/* Días hábiles pero sin cupos: tachados */
+.dia.sin-cupo {
+    opacity: 0.6;
+    text-decoration: line-through;
+    text-decoration-color: var(--color-acento);
+}
+
+/* Hoy: un puntito debajo del número */
+.dia.hoy::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 4px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--color-secundario);
+    transform: translateX(-50%);
+}
+
+/* El día elegido, con el degradado de la marca */
+.dia.elegido {
+    border-color: transparent;
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--color-primario), var(--color-violeta));
+    box-shadow: 0 6px 18px rgba(23, 109, 246, 0.35);
+}
+
+.calendario-leyenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin-top: 14px;
+    color: var(--color-texto-suave);
+    font-size: 0.75rem;
+}
+
+.punto {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 4px;
+    border-radius: 3px;
+    vertical-align: -1px;
+}
+
+.punto-libre {
+    border: 1px solid rgba(86, 197, 255, 0.5);
+    background: rgba(86, 197, 255, 0.12);
+}
+
+.punto-sin-cupo {
+    background: var(--color-acento);
+    opacity: 0.6;
+}
+
+.punto-elegido {
+    background: linear-gradient(135deg, var(--color-primario), var(--color-violeta));
+}
+
+/* Horarios del día elegido */
+.horarios-titulo {
+    margin: 0 0 8px;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.lista-franjas {
+    display: grid;
+    gap: 10px;
+}
+
+.horarios-vacio,
+.horarios-dia {
+    margin: 0;
+    color: var(--color-texto-suave);
+    font-size: 0.85rem;
+}
+
+.horarios-dia::first-letter {
+    text-transform: uppercase;
+}
+
+.franja {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 16px;
+    border: 1px solid var(--color-borde);
+    border-radius: 12px;
+    color: var(--color-texto);
+    background: #0a1226;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition:
+        border-color var(--transicion),
+        background-color var(--transicion);
+}
+
+.franja small {
+    color: var(--color-secundario);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.franja:hover:not(:disabled) {
+    border-color: var(--color-secundario);
+}
+
+.franja:disabled {
+    opacity: 0.45;
+    text-decoration: line-through;
+    cursor: not-allowed;
+}
+
+.franja:disabled small {
+    color: var(--color-acento);
+}
+
+.franja.elegida {
+    border-color: var(--color-secundario);
+    background: rgba(86, 197, 255, 0.12);
+    box-shadow: inset 4px 0 0 var(--color-secundario);
+}
+
+.agenda-servicio .error-campo:not(:empty) {
+    display: block;
+    margin-top: 8px;
+}
+
+
+/* ---------- Transferencia bancaria ---------- */
+
+.datos-transferencia {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding: 16px 18px;
+    border: 1px dashed var(--color-borde);
+    border-radius: 12px;
+    color: var(--color-texto-suave);
+    font-size: 0.92rem;
+}
+
+.datos-transferencia span {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.datos-transferencia strong {
+    color: var(--color-texto);
+    text-align: right;
+}
+
+
+/* ---------- Comprobante: títulos y citas ---------- */
+
+.comprobante h3 {
+    margin: 18px 0 4px;
+    color: var(--color-secundario);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.cita-servicio {
+    display: grid;
+    gap: 2px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--color-borde);
+    color: var(--color-texto-suave);
+    font-size: 0.92rem;
+}
+
+.cita-servicio strong {
+    color: var(--color-texto);
+}
+
+
+/* ---------- Tarjeta dibujada ---------- */
+
+.pago-tarjeta {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: 28px;
+}
+
+.tarjeta-visual {
+    perspective: 1000px;
+}
+
+.tarjeta-interior {
+    position: relative;
+    aspect-ratio: 1.586;
+    transition: transform 0.6s ease;
+    transform-style: preserve-3d;
+}
+
+/* Cuando se escribe el CVV la tarjeta gira y muestra el reverso */
+.tarjeta-visual.girada .tarjeta-interior {
+    transform: rotateY(180deg);
+}
+
+.tarjeta-cara {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 16px;
+    background:
+        radial-gradient(circle at 85% 15%, rgba(86, 197, 255, 0.45), transparent 40%),
+        linear-gradient(135deg, #1b2f6b, #0f1a3d 55%, #3a1f7a);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.tarjeta-reverso {
+    justify-content: flex-start;
+    padding: 20px 0;
+    transform: rotateY(180deg);
+}
+
+.tarjeta-superior {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.tarjeta-chip {
+    width: 42px;
+    height: 32px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #f5d28a, #c99a3e);
+}
+
+.tarjeta-marca {
+    font-size: 0.95rem;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 0.06em;
+}
+
+.tarjeta-numero {
+    margin: 0;
+    font-family: "Courier New", monospace;
+    font-size: clamp(1rem, 2.4vw, 1.3rem);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+}
+
+.tarjeta-inferior {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.tarjeta-inferior small {
+    display: block;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+}
+
+.tarjeta-titular,
+.tarjeta-vence {
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.tarjeta-banda {
+    height: 40px;
+    margin-bottom: 18px;
+    background: #050a18;
+}
+
+.tarjeta-firma {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    height: 36px;
+    margin: 0 20px;
+    padding: 0 12px;
+    border-radius: 4px;
+    color: #182033;
+    background: repeating-linear-gradient(45deg, #e8edf7 0 6px, #d5ddeb 6px 12px);
+    font-weight: 800;
+    letter-spacing: 0.2em;
+}
+
+.tarjetas-prueba {
+    margin-top: 6px;
+    padding: 16px;
+    border: 1px dashed var(--color-borde);
+    border-radius: 12px;
+    font-size: 0.88rem;
+}
+
+.tarjetas-prueba p {
+    margin-bottom: 10px;
+    color: var(--color-texto-suave);
+}
+
+.tarjetas-prueba ul {
+    display: grid;
+    gap: 8px;
+}
+
+.tarjetas-prueba li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    color: var(--color-texto-suave);
+}
+
+.tarjetas-prueba code {
+    color: var(--color-texto);
+    font-family: "Courier New", monospace;
+    font-weight: 700;
+}
+
+.tarjetas-prueba button {
+    padding: 4px 12px;
+    border: 1px solid rgba(86, 197, 255, 0.4);
+    border-radius: 999px;
+    color: var(--color-secundario);
+    background: transparent;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.tarjetas-prueba button:hover,
+.tarjetas-prueba button:focus-visible {
+    color: #ffffff;
+    background: var(--color-primario);
+    outline: none;
+}
+
+
+/* ---------- Términos, mensaje y botón de pagar ---------- */
+
+.aceptar-terminos {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--color-texto-suave);
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.aceptar-terminos input {
+    margin-top: 4px;
+    accent-color: var(--color-secundario);
+}
+
+.mensaje-pago {
+    margin: 16px 0 0;
+    color: var(--color-acento);
+    font-weight: 700;
+    text-align: center;
+}
+
+.mensaje-pago:empty {
+    display: none;
+}
+
+.boton-pagar {
+    width: 100%;
+    margin-top: 18px;
+    border: 0;
+    font-size: 1.05rem;
+}
+
+.monto-pagar {
+    margin-left: 6px;
+}
+
+.boton-pagar:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.pago-seguro {
+    margin: 12px 0 0;
+    color: var(--color-texto-suave);
+    font-size: 0.82rem;
+    text-align: center;
+}
+
+
+/* ---------- Pantalla de "procesando pago" ---------- */
+
+.procesando {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: grid;
+    place-items: center;
+    background: rgba(3, 8, 20, 0.85);
+    backdrop-filter: blur(6px);
+}
+
+.procesando-caja {
+    padding: 34px 40px;
+    border: 1px solid rgba(86, 197, 255, 0.25);
+    border-radius: var(--radio-grande);
+    background: var(--color-superficie);
+    text-align: center;
+}
+
+.procesando-caja p {
+    margin: 18px 0 4px;
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+
+.procesando-caja small {
+    color: var(--color-texto-suave);
+}
+
+.spinner {
+    display: inline-block;
+    width: 52px;
+    height: 52px;
+    border: 4px solid rgba(86, 197, 255, 0.2);
+    border-top-color: var(--color-secundario);
+    border-radius: 50%;
+    animation: girar 0.9s linear infinite;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =========================================================
+   6. MENSAJES: CARRITO VACÍO, NO ENCONTRADO Y CONFIRMACIÓN
+========================================================= */
+
+.mensaje-tienda {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 44px 32px;
+    border: 1px solid rgba(86, 197, 255, 0.18);
+    border-radius: var(--radio-grande);
+    background: var(--color-superficie);
+    box-shadow: var(--sombra-fuerte), var(--brillo-azul);
+    text-align: center;
+}
+
+.mensaje-tienda h1,
+.mensaje-tienda h2 {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    letter-spacing: -0.03em;
+}
+
+.mensaje-tienda > p {
+    color: var(--color-texto-suave);
+}
+
+.mensaje-tienda .boton {
+    margin-top: 10px;
+}
+
+.mensaje-tienda .aviso-demo {
+    margin: 22px 0 0;
+}
+
+.icono-confirmacion {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 22px;
+    border-radius: 50%;
+    color: #6ce9a6;
+    background: rgba(18, 183, 106, 0.15);
+    box-shadow: 0 0 30px rgba(18, 183, 106, 0.30);
+    font-size: 2.2rem;
+    font-weight: 900;
+}
+
+.mensaje-tienda .numero-pedido {
+    width: fit-content;
+    margin: 0 auto 24px;
+    color: transparent;
+    font-size: 2rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+}
+
+.comprobante {
+    margin-bottom: 18px;
+    padding: 6px 20px;
+    border-radius: var(--radio-medio);
+    background: #0a1226;
+    text-align: left;
+}
+
+.comprobante-fila,
+.comprobante-items li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--color-borde);
+    font-size: 0.92rem;
+}
+
+.comprobante-fila span,
+.comprobante-items li {
+    color: var(--color-texto-suave);
+}
+
+.comprobante-fila strong {
+    text-align: right;
+}
+
+.comprobante-total {
+    border-bottom: 0;
+    font-size: 1.1rem;
+}
+
+.comprobante-total span {
+    color: #ffffff;
+    font-weight: 900;
+}
+
+.confirmacion-correo-texto {
+    font-size: 0.92rem;
+}
+
+.confirmacion-botones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+/* Al imprimir solo sale el comprobante */
+@media print {
+    .encabezado,
+    .pie-pagina,
+    .boton-arriba,
+    .encabezado-pagina,
+    .confirmacion-botones {
+        display: none !important;
+    }
+
+    body,
+    .seccion {
+        background: #ffffff;
+        color: #000000;
+    }
+
+    /* El comprobante se imprime en blanco y negro */
+    .comprobante,
+    .comprobante strong,
+    .comprobante h3,
+    .cita-servicio strong,
+    .comprobante-total span {
+        background: #ffffff;
+        color: #000000;
+    }
+
+    .comprobante-fila span,
+    .comprobante-items li,
+    .cita-servicio {
+        color: #333333;
+    }
+}
+
+
+/* =========================================================
+   7. TABLET Y CELULAR
+========================================================= */
+
+@media (max-width: 980px) {
+    .detalle-producto,
+    .carrito-contenido {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .detalle-imagen,
+    .resumen-compra {
+        position: static;
+    }
+
+    .relacionados-contenedor {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* En el paso 2 el resumen se ve antes que el formulario */
+    .carrito-contenido[data-paso="2"] .resumen-compra {
+        order: -1;
+    }
+}
+
+@media (max-width: 760px) {
+    /* En celular: logo a la izquierda, carrito y menú a la derecha */
+    .barra-navegacion {
+        gap: 10px;
+    }
+
+    .enlace-carrito {
+        margin-left: auto;
+    }
+
+    .boton-menu {
+        order: 3;
+    }
+
+    /* Cada producto del carrito se acomoda en dos filas */
+    .item-carrito {
+        grid-template-columns: 80px minmax(0, 1fr) auto;
+        grid-template-areas:
+            "foto info quitar"
+            "foto cantidad subtotal";
+        gap: 10px 14px;
+    }
+
+    .item-carrito img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .item-carrito .selector-cantidad {
+        justify-self: start;
+    }
+
+    .item-subtotal {
+        min-width: 0;
+    }
+
+    .pago-tarjeta,
+    .opciones-pago,
+    .agenda-cuerpo {
+        grid-template-columns: 1fr;
+    }
+
+    .calendario {
+        padding: 12px;
+    }
+
+    .calendario-semana,
+    .calendario-dias {
+        gap: 4px;
+    }
+
+    .tarjeta-visual {
+        max-width: 340px;
+        width: 100%;
+        margin-inline: auto;
+    }
+}
+
+@media (max-width: 520px) {
+    .relacionados-contenedor {
+        grid-template-columns: 1fr;
+    }
+
+    .mensaje-tienda {
+        padding: 34px 20px;
+    }
+}

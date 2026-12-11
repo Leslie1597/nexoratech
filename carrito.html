@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Carrito de compras de NexoraTech.">
+
+    <title>Carrito de compras | NexoraTech</title>
+
+    <!-- Mismas hojas de estilo que la página principal -->
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="tienda.css">
+</head>
+
+<body>
+
+    <!-- Enlace accesible para usuarios que navegan con teclado -->
+    <a class="salto-contenido" href="#contenido-principal">
+        Saltar al contenido principal
+    </a>
+
+    <!-- =====================================================
+         1. ENCABEZADO
+    ====================================================== -->
+    <header class="encabezado">
+        <div class="contenedor barra-navegacion">
+
+            <a class="marca" href="index.html" aria-label="Ir al inicio">
+                <img
+                    src="image/logo.png"
+                    alt="Logotipo de NexoraTech"
+                    width="58"
+                    height="58">
+
+                <span>NexoraTech</span>
+            </a>
+
+            <button class="boton-menu" type="button"
+                    aria-label="Abrir menú"
+                    aria-expanded="false"
+                    aria-controls="menu-principal">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="navegacion" aria-label="Navegación principal">
+                <ul class="menu" id="menu-principal">
+                    <li><a href="index.html#inicio">Inicio</a></li>
+                    <li><a href="index.html#nosotros">Nosotros</a></li>
+                    <li><a href="index.html#servicios">Servicios</a></li>
+                    <li><a href="index.html#galeria">Galería</a></li>
+                    <li><a href="index.html#testimonios">Testimonios</a></li>
+                    <li><a href="index.html#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <a class="enlace-carrito" href="carrito.html" aria-label="Ver carrito">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="9" cy="21" r="1"/>
+                    <circle cx="20" cy="21" r="1"/>
+                    <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/>
+                </svg>
+                <span class="contador-carrito vacio">0</span>
+            </a>
+
+        </div>
+    </header>
+
+    <main id="contenido-principal" class="pagina-tienda">
+
+        <section class="seccion seccion-tienda">
+            <div class="contenedor">
+
+                <!-- Título y pasos de la compra -->
+                <header class="encabezado-pagina">
+                    <p class="subtitulo-seccion">Tu compra</p>
+                    <h1 class="titulo-paso">Carrito de compras</h1>
+
+                    <ol class="pasos-compra">
+                        <li class="paso activo">Carrito</li>
+                        <li class="paso">Datos y pago</li>
+                        <li class="paso">Confirmación</li>
+                    </ol>
+                </header>
+
+                <!-- Se muestra cuando el carrito no tiene nada -->
+                <div class="mensaje-tienda carrito-vacio" hidden>
+                    <h2>Tu carrito está vacío</h2>
+                    <p>Explora nuestros productos y servicios y agrega lo que necesites.</p>
+                    <a class="boton boton-principal" href="index.html#galeria">Ver productos</a>
+                </div>
+
+                <div class="carrito-contenido" data-paso="1" hidden>
+
+                    <div class="carrito-principal">
+
+                        <!-- =========================================
+                             PASO 1: LISTA DEL CARRITO
+                             tienda.js dibuja aquí cada producto
+                        ========================================== -->
+                        <div class="vista-carrito">
+                            <div class="carrito-lista"></div>
+                        </div>
+
+                        <!-- =========================================
+                             PASO 2: DATOS, ENTREGA, AGENDA Y PAGO
+                        ========================================== -->
+                        <form class="formulario-compra" action="#" method="post" novalidate hidden>
+
+                            <button class="boton-volver" type="button">&larr; Volver al carrito</button>
+
+                            <!-- ---------- 1. Tus datos ---------- -->
+                            <fieldset class="bloque-compra">
+                                <legend>Tus datos</legend>
+
+                                <div class="grupo-campos">
+                                    <div class="campo">
+                                        <label for="compra-nombre">Nombre completo</label>
+                                        <input type="text" id="compra-nombre"
+                                               placeholder="Ej. Juan Pérez"
+                                               autocomplete="name"
+                                               data-validar="nombre">
+                                    </div>
+
+                                    <div class="campo">
+                                        <label for="compra-dni">DNI</label>
+                                        <input type="text" id="compra-dni"
+                                               placeholder="8 dígitos"
+                                               inputmode="numeric" maxlength="8"
+                                               data-validar="dni">
+                                    </div>
+                                </div>
+
+                                <div class="grupo-campos">
+                                    <div class="campo">
+                                        <label for="compra-correo">Correo electrónico</label>
+                                        <input type="email" id="compra-correo"
+                                               placeholder="Ej. juan@correo.com"
+                                               autocomplete="email"
+                                               data-validar="correo">
+                                    </div>
+
+                                    <div class="campo">
+                                        <label for="compra-telefono">Celular</label>
+                                        <input type="tel" id="compra-telefono"
+                                               placeholder="Ej. 987 654 321"
+                                               inputmode="numeric" maxlength="11"
+                                               autocomplete="tel"
+                                               data-validar="celular">
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <!-- ---------- 2. Entrega de PRODUCTOS ----------
+                                 Solo se ve si el carrito tiene productos -->
+                            <fieldset class="bloque-compra bloque-productos" hidden>
+                                <legend>¿Cómo quieres recibir tus productos?</legend>
+
+                                <div class="opciones-pago opciones-entrega">
+                                    <label class="opcion-pago">
+                                        <input type="radio" name="entrega" value="domicilio" checked>
+                                        <span>
+                                            Envío a domicilio
+                                            <small>Desde S/ 8.00 según distrito</small>
+                                        </span>
+                                    </label>
+
+                                    <label class="opcion-pago">
+                                        <input type="radio" name="entrega" value="tienda">
+                                        <span>
+                                            Recojo en tienda
+                                            <small>Gratis</small>
+                                        </span>
+                                    </label>
+                                </div>
+
+                                <!-- Datos de la tienda (solo con recojo en tienda) -->
+                                <div class="panel-entrega" data-entrega="tienda" hidden>
+                                    <div class="tienda-recojo">
+                                        <strong>Tienda NexoraTech Barranca</strong>
+                                        <span>Av. Tecnología 245, Barranca</span>
+                                        <span>Lunes a sábado de 9:00 a. m. a 8:00 p. m.</span>
+                                        <span>Lleva tu DNI y tu número de pedido.</span>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <!-- ---------- 3. Agenda de SERVICIOS ----------
+                                 Solo se ve si el carrito tiene servicios.
+                                 tienda.js crea una tarjeta por cada servicio. -->
+                            <fieldset class="bloque-compra bloque-servicios" hidden>
+                                <legend>Agenda tus servicios</legend>
+
+                                <p class="nota-entrega">
+                                    Elige cómo quieres que te atendamos, el día y el horario.
+                                    Atendemos de lunes a viernes de 9:00 a. m. a 8:00 p. m. y los
+                                    sábados de 9:00 a. m. a 12:00 p. m.
+                                </p>
+
+                                <div class="lista-agendas"></div>
+                            </fieldset>
+
+                            <!-- ---------- 4. Dirección ----------
+                                 Solo se pide si hay envío o visita a domicilio -->
+                            <fieldset class="bloque-compra bloque-direccion" hidden>
+                                <legend>Tu dirección</legend>
+
+                                <p class="nota-entrega motivo-direccion">Para enviar tus productos.</p>
+
+                                <div class="grupo-campos">
+                                    <div class="campo">
+                                        <label for="compra-distrito">Distrito (provincia de Barranca)</label>
+                                        <!-- Los distritos los pone tienda.js -->
+                                        <select id="compra-distrito" data-validar="opcion">
+                                            <option value="">Elige tu distrito</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="campo">
+                                        <label for="compra-direccion">Dirección</label>
+                                        <input type="text" id="compra-direccion"
+                                               placeholder="Ej. Jr. Lima 123"
+                                               autocomplete="street-address"
+                                               data-validar="direccion">
+                                    </div>
+                                </div>
+
+                                <div class="campo">
+                                    <label for="compra-referencia">Referencia <small>(opcional)</small></label>
+                                    <input type="text" id="compra-referencia"
+                                           placeholder="Ej. Frente al parque, puerta azul">
+                                </div>
+                            </fieldset>
+
+                            <!-- ---------- 5. Método de pago ---------- -->
+                            <fieldset class="bloque-compra">
+                                <legend>Método de pago</legend>
+
+                                <div class="opciones-pago opciones-metodo">
+                                    <label class="opcion-pago">
+                                        <input type="radio" name="pago" value="tarjeta" checked>
+                                        <span>Tarjeta de crédito o débito</span>
+                                    </label>
+
+                                    <label class="opcion-pago">
+                                        <input type="radio" name="pago" value="yape">
+                                        <span>Yape o Plin</span>
+                                    </label>
+
+                                    <label class="opcion-pago">
+                                        <input type="radio" name="pago" value="transferencia">
+                                        <span>Transferencia bancaria</span>
+                                    </label>
+                                </div>
+
+                                <p class="nota-entrega nota-pago-linea">
+                                    Todos los pagos se hacen por adelantado desde la web. Así tu
+                                    pedido y tu cita quedan confirmados al instante.
+                                </p>
+
+                                <!-- Panel: TARJETA -->
+                                <div class="panel-pago" data-panel="tarjeta">
+
+                                    <p class="aviso-simulacion">
+                                        <strong>Pago de demostración.</strong>
+                                        No ingreses los datos de una tarjeta real: usa una
+                                        de las tarjetas de prueba. Nada se guarda ni se envía.
+                                    </p>
+
+                                    <div class="pago-tarjeta">
+
+                                        <!-- Dibujo de la tarjeta que se llena al escribir -->
+                                        <div class="tarjeta-visual" aria-hidden="true">
+                                            <div class="tarjeta-interior">
+                                                <div class="tarjeta-cara tarjeta-frente">
+                                                    <div class="tarjeta-superior">
+                                                        <span class="tarjeta-chip"></span>
+                                                        <span class="tarjeta-marca">TARJETA</span>
+                                                    </div>
+                                                    <p class="tarjeta-numero">•••• •••• •••• ••••</p>
+                                                    <div class="tarjeta-inferior">
+                                                        <div>
+                                                            <small>Titular</small>
+                                                            <span class="tarjeta-titular">NOMBRE APELLIDO</span>
+                                                        </div>
+                                                        <div>
+                                                            <small>Vence</small>
+                                                            <span class="tarjeta-vence">MM/AA</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="tarjeta-cara tarjeta-reverso">
+                                                    <span class="tarjeta-banda"></span>
+                                                    <div class="tarjeta-firma">
+                                                        <span class="tarjeta-cvv">•••</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="datos-tarjeta">
+                                            <div class="campo">
+                                                <label for="tarjeta-numero">Número de tarjeta</label>
+                                                <input type="text" id="tarjeta-numero"
+                                                       placeholder="0000 0000 0000 0000"
+                                                       inputmode="numeric" maxlength="19"
+                                                       autocomplete="off"
+                                                       data-validar="tarjeta">
+                                            </div>
+
+                                            <div class="campo">
+                                                <label for="tarjeta-titular">Nombre en la tarjeta</label>
+                                                <input type="text" id="tarjeta-titular"
+                                                       placeholder="Como aparece en la tarjeta"
+                                                       autocomplete="off"
+                                                       data-validar="nombre">
+                                            </div>
+
+                                            <div class="grupo-campos">
+                                                <div class="campo">
+                                                    <label for="tarjeta-vence">Vencimiento</label>
+                                                    <input type="text" id="tarjeta-vence"
+                                                           placeholder="MM/AA"
+                                                           inputmode="numeric" maxlength="5"
+                                                           autocomplete="off"
+                                                           data-validar="vencimiento">
+                                                </div>
+
+                                                <div class="campo">
+                                                    <label for="tarjeta-cvv">CVV</label>
+                                                    <input type="password" id="tarjeta-cvv"
+                                                           placeholder="123"
+                                                           inputmode="numeric" maxlength="4"
+                                                           autocomplete="off"
+                                                           data-validar="cvv">
+                                                </div>
+                                            </div>
+
+                                            <div class="campo">
+                                                <label for="tarjeta-cuotas">Cuotas</label>
+                                                <select id="tarjeta-cuotas">
+                                                    <option value="1">Sin cuotas (un solo pago)</option>
+                                                    <option value="3">3 cuotas sin intereses</option>
+                                                    <option value="6">6 cuotas sin intereses</option>
+                                                    <option value="12">12 cuotas sin intereses</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Tarjetas de prueba -->
+                                    <div class="tarjetas-prueba">
+                                        <p><strong>Tarjetas de prueba</strong> (cualquier fecha futura y cualquier CVV):</p>
+                                        <ul>
+                                            <li>
+                                                <button type="button" data-tarjeta="4111111111111111">Usar</button>
+                                                <code>4111 1111 1111 1111</code> Visa, pago aprobado
+                                            </li>
+                                            <li>
+                                                <button type="button" data-tarjeta="5555555555554444">Usar</button>
+                                                <code>5555 5555 5555 4444</code> Mastercard, pago aprobado
+                                            </li>
+                                            <li>
+                                                <button type="button" data-tarjeta="4000000000000002">Usar</button>
+                                                <code>4000 0000 0000 0002</code> pago rechazado
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <!-- Panel: YAPE O PLIN -->
+                                <div class="panel-pago" data-panel="yape" hidden>
+                                    <p class="aviso-simulacion">
+                                        <strong>Pago de demostración.</strong>
+                                        Escribe cualquier celular de 9 dígitos y cualquier
+                                        código de 6 dígitos.
+                                    </p>
+
+                                    <div class="grupo-campos">
+                                        <div class="campo">
+                                            <label for="yape-celular">Celular de Yape o Plin</label>
+                                            <input type="tel" id="yape-celular"
+                                                   placeholder="987 654 321"
+                                                   inputmode="numeric" maxlength="11"
+                                                   autocomplete="off"
+                                                   data-validar="celular">
+                                        </div>
+
+                                        <div class="campo">
+                                            <label for="yape-codigo">Código de aprobación</label>
+                                            <input type="text" id="yape-codigo"
+                                                   placeholder="6 dígitos"
+                                                   inputmode="numeric" maxlength="6"
+                                                   autocomplete="off"
+                                                   data-validar="codigo">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Panel: TRANSFERENCIA BANCARIA -->
+                                <div class="panel-pago" data-panel="transferencia" hidden>
+                                    <p class="aviso-simulacion">
+                                        <strong>Datos de ejemplo.</strong>
+                                        Esta cuenta es inventada para la demostración.
+                                    </p>
+
+                                    <div class="datos-transferencia">
+                                        <span>Titular <strong>NexoraTech S.A.C.</strong></span>
+                                        <span>Cuenta corriente <strong>000-0000000-0-00</strong></span>
+                                        <span>CCI <strong>000-000-000000000000-00</strong></span>
+                                        <span>Monto <strong class="monto-transferencia">S/ 0.00</strong></span>
+                                    </div>
+
+                                    <div class="campo">
+                                        <label for="transferencia-operacion">Número de operación</label>
+                                        <input type="text" id="transferencia-operacion"
+                                               placeholder="Lo ves en la constancia de tu banco"
+                                               inputmode="numeric" maxlength="12"
+                                               autocomplete="off"
+                                               data-validar="operacion">
+                                    </div>
+
+                                    <p class="nota-entrega">
+                                        Haz la transferencia desde la app de tu banco y escribe
+                                        aquí el número de operación. Para la demostración,
+                                        cualquier número de 6 a 12 dígitos sirve.
+                                    </p>
+                                </div>
+                            </fieldset>
+
+                            <label class="aceptar-terminos">
+                                <input type="checkbox" id="compra-terminos">
+                                <span>Acepto los términos y condiciones y la política de privacidad.</span>
+                            </label>
+                            <small class="error-campo error-terminos"></small>
+
+                            <p class="mensaje-pago" aria-live="assertive"></p>
+
+                            <button class="boton boton-principal boton-pagar" type="submit">
+                                <span class="texto-boton-pagar">Pagar</span> <span class="monto-pagar">S/ 0.00</span>
+                            </button>
+
+                            <p class="pago-seguro">🔒 Página de demostración: no se realiza ningún cobro.</p>
+                        </form>
+                    </div>
+
+                    <!-- Resumen con los totales -->
+                    <aside class="resumen-compra" aria-label="Resumen de la compra">
+                        <h2>Resumen</h2>
+
+                        <!-- En el paso 2 se ve aquí la lista corta de productos -->
+                        <ul class="resumen-items"></ul>
+
+                        <div class="resumen-fila">
+                            <span>Subtotal</span>
+                            <span class="resumen-subtotal">S/ 0.00</span>
+                        </div>
+
+                        <div class="resumen-fila fila-envio" hidden>
+                            <span class="resumen-envio-etiqueta">Envío</span>
+                            <span class="resumen-envio">-</span>
+                        </div>
+
+                        <div class="resumen-fila fila-visitas" hidden>
+                            <span>Visitas técnicas</span>
+                            <span class="resumen-visitas">-</span>
+                        </div>
+
+                        <div class="resumen-fila resumen-fila-total">
+                            <span>Total</span>
+                            <span class="resumen-total">S/ 0.00</span>
+                        </div>
+
+                        <!-- Entrega y citas (se ven en el paso 2, las escribe tienda.js) -->
+                        <div class="resumen-fechas" hidden></div>
+
+                        <p class="nota-envio">
+                            Productos: envío desde S/ 8.00 según distrito (gratis desde S/ 500)
+                            o recojo en tienda gratis. Servicios: sin recargo en el local o por
+                            videollamada; visita a domicilio desde S/ 10.00. Precios con IGV.
+                        </p>
+
+                        <button class="boton boton-principal boton-continuar" type="button">
+                            <span class="texto-continuar">Continuar con la compra</span>
+                        </button>
+
+                        <a class="enlace-seguir" href="index.html#galeria">Seguir comprando</a>
+                    </aside>
+
+                </div>
+
+                <!-- =========================================
+                     PASO 3: CONFIRMACIÓN DEL PEDIDO
+                ========================================== -->
+                <div class="mensaje-tienda confirmacion-compra" hidden>
+                    <div class="icono-confirmacion" aria-hidden="true">✓</div>
+
+                    <!-- Los textos cambian si es una compra, una reserva o ambas (tienda.js) -->
+                    <h2><span class="confirmacion-titulo">¡Gracias por tu compra</span>, <span class="confirmacion-nombre"></span>!</h2>
+                    <p><span class="estado-pago">Tu pago fue aprobado.</span> <span class="texto-numero">Tu número de pedido es</span></p>
+                    <p class="numero-pedido texto-degradado"></p>
+
+                    <!-- tienda.js arma aquí el comprobante -->
+                    <div class="comprobante"></div>
+
+                    <p class="confirmacion-correo-texto">
+                        <span class="texto-correo">Te enviamos el comprobante a</span>
+                        <strong class="confirmacion-correo"></strong>
+                    </p>
+
+                    <div class="confirmacion-botones">
+                        <a class="boton boton-principal" href="index.html">Volver al inicio</a>
+                        <button class="boton boton-secundario boton-imprimir" type="button">
+                            Imprimir comprobante
+                        </button>
+                    </div>
+
+                    <p class="aviso-demo">Esta es una compra de demostración: no se realizó ningún cobro.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Pantalla de "procesando pago" -->
+        <div class="procesando" hidden>
+            <div class="procesando-caja" role="status">
+                <span class="spinner" aria-hidden="true"></span>
+                <p class="texto-procesando">Procesando tu pago...</p>
+                <small>No cierres ni actualices esta página.</small>
+            </div>
+        </div>
+
+    </main>
+
+
+    <!-- Botón para volver al inicio -->
+    <a class="boton-arriba" href="#contenido-principal" aria-label="Volver arriba">&#8593;</a>
+
+    <!-- Archivos de JavaScript -->
+    <script src="script.js"></script>
+    <script src="tienda.js"></script>
+
+</body>
+</html>

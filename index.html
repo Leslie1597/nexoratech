@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="NexoraTech ofrece soluciones, productos y servicios tecnológicos para personas y empresas.">
+
+    <title>NexoraTech | Soluciones tecnológicas</title>
+
+    <!-- Hoja de estilos externa -->
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="tienda.css">
+</head>
+
+<body>
+
+    <!-- Enlace accesible para usuarios que navegan con teclado -->
+    <a class="salto-contenido" href="#contenido-principal">
+        Saltar al contenido principal
+    </a>
+
+    <!-- =====================================================
+         1. ENCABEZADO
+    ====================================================== -->
+    <header class="encabezado">
+        <div class="contenedor barra-navegacion">
+
+            <a class="marca" href="#inicio" aria-label="Ir al inicio">
+                <img
+                    src="image/logo.png"
+                    alt="Logotipo de NexoraTech"
+                    width="58"
+                    height="58">
+
+                <span>NexoraTech</span>
+            </a>
+
+            <button class="boton-menu" type="button"
+                    aria-label="Abrir menú"
+                    aria-expanded="false"
+                    aria-controls="menu-principal">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="navegacion" aria-label="Navegación principal">
+                <ul class="menu" id="menu-principal">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#galeria">Galería</a></li>
+                    <li><a href="#testimonios">Testimonios</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <a class="enlace-carrito" href="carrito.html" aria-label="Ver carrito">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="9" cy="21" r="1"/>
+                    <circle cx="20" cy="21" r="1"/>
+                    <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/>
+                </svg>
+                <span class="contador-carrito vacio">0</span>
+            </a>
+
+        </div>
+    </header>
+
+    <main id="contenido-principal">
+
+        <!-- =================================================
+             2. INICIO / HERO
+        ================================================== -->
+        <section class="hero" id="inicio">
+            <video class="hero-video" autoplay muted loop playsinline>
+            <source src="videos/hero.mp4.mp4" type="video/mp4">
+            </video>
+            <div class="contenedor hero-contenido">
+
+                <p class="hero-etiqueta">
+                    Innovación · Conectividad · Futuro
+                </p>
+
+                <h1>
+                    El futuro de la tecnología
+                    <span class="texto-degradado">comienza hoy</span>
+                </h1>
+
+                <p class="hero-descripcion">
+                    Descubre soluciones tecnológicas modernas, equipos
+                    inteligentes y asesoría especializada para mejorar tu
+                    vida digital.
+                </p>
+
+                <div class="hero-botones">
+                    <a class="boton boton-principal" href="#servicios">
+                        Conocer servicios
+                    </a>
+
+                    <a class="boton boton-secundario" href="#contacto">
+                        Solicitar información
+                    </a>
+                </div>
+
+                <ul class="hero-ventajas">
+                    <li>Envío en menos de 24 horas</li>
+                    <li>Garantía de fábrica</li>
+                    <li>Pagos flexibles</li>
+                </ul>
+
+            </div>
+        </section>
+
+        <!-- =================================================
+             2.1 FRANJA DE CATEGORÍAS EN MOVIMIENTO
+        ================================================== -->
+        <div class="franja-categorias" aria-label="Categorías de productos">
+            <div class="franja-pista">
+                <span>Audio inteligente</span>
+                <span>Equipos de alto rendimiento</span>
+                <span>Dispositivos inteligentes</span>
+                <span>Realidad virtual</span>
+                <span>Hogar conectado</span>
+                <span>Accesorios tecnológicos</span>
+            </div>
+        </div>
+
+        <!-- =================================================
+             3. NOSOTROS
+        ================================================== -->
+        <section class="seccion seccion-clara" id="nosotros">
+            <div class="contenedor">
+
+                <header class="encabezado-seccion">
+                    <p class="subtitulo-seccion">Conócenos</p>
+                    <h2>Sobre NexoraTech</h2>
+                    <p>
+                        Somos una empresa orientada a acercar la tecnología
+                        a personas, estudiantes, emprendedores y empresas.
+                    </p>
+                </header>
+
+                <div class="nosotros-contenedor">
+
+                    <div class="nosotros-imagen">
+                        <img
+                            src="image/nosotros.jpg"
+                            alt="Equipo de NexoraTech trabajando en soluciones tecnológicas"
+                            width="900"
+                            height="700"
+                            loading="lazy"
+                            decoding="async">
+                    </div>
+
+                    <div class="nosotros-informacion">
+
+                        <article class="bloque-informativo">
+                            <h3>Nuestra historia</h3>
+                            <p>
+                                NexoraTech nació con el propósito de ofrecer
+                                soluciones tecnológicas accesibles, confiables
+                                y adaptadas a las necesidades actuales. Desde
+                                nuestros inicios, trabajamos para combinar
+                                innovación, atención personalizada y calidad.
+                            </p>
+                        </article>
+
+                        <div class="mision-vision">
+
+                            <article class="tarjeta-valores">
+                                <span class="numero-tarjeta">01</span>
+                                <h3>Misión</h3>
+                                <p>
+                                    Facilitar el acceso a productos y servicios
+                                    tecnológicos de calidad, brindando una
+                                    experiencia segura, clara y cercana.
+                                </p>
+                            </article>
+
+                            <article class="tarjeta-valores">
+                                <span class="numero-tarjeta">02</span>
+                                <h3>Visión</h3>
+                                <p>
+                                    Ser una empresa reconocida por impulsar la
+                                    transformación digital y acercar la
+                                    innovación a más personas y organizaciones.
+                                </p>
+                            </article>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================
+             4. SERVICIOS
+        ================================================== -->
+        <section class="seccion seccion-suave" id="servicios">
+            <div class="contenedor">
+
+                <header class="encabezado-seccion">
+                    <p class="subtitulo-seccion">Lo que hacemos</p>
+                    <h2>Servicios tecnológicos</h2>
+                    <p>
+                        Ofrecemos soluciones pensadas para mejorar el uso,
+                        rendimiento y seguridad de tus dispositivos.
+                    </p>
+                </header>
+
+                <div class="servicios-contenedor">
+
+                    <article class="tarjeta-servicio">
+                        <div class="servicio-imagen">
+                            <img
+                                src="image/servicio1.jpg"
+                                alt="Asesoría para elegir equipos tecnológicos"
+                                width="800"
+                                height="560"
+                                loading="lazy"
+                                decoding="async">
+                        </div>
+
+                        <div class="servicio-contenido">
+                            <span class="servicio-categoria">Asesoría</span>
+                            <h3>Asesoría tecnológica</h3>
+                            <p>
+                                Te ayudamos a elegir computadores, accesorios
+                                y dispositivos de acuerdo con tus necesidades
+                                y presupuesto.
+                            </p>
+
+                            <a class="enlace-servicio" href="producto.html?id=asesoria">
+                                Solicitar asesoría
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="tarjeta-servicio">
+                        <div class="servicio-imagen">
+                            <img
+                                src="image/servicio2.jpg"
+                                alt="Configuración de equipos y dispositivos inteligentes"
+                                width="800"
+                                height="560"
+                                loading="lazy"
+                                decoding="async">
+                        </div>
+
+                        <div class="servicio-contenido">
+                            <span class="servicio-categoria">Configuración</span>
+                            <h3>Instalación y configuración</h3>
+                            <p>
+                                Configuramos computadores, dispositivos
+                                inteligentes, redes domésticas y accesorios
+                                para que puedas utilizarlos correctamente.
+                            </p>
+
+                            <a class="enlace-servicio" href="producto.html?id=instalacion">
+                                Pedir configuración
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="tarjeta-servicio">
+                        <div class="servicio-imagen">
+                            <img
+                                src="image/servicio3.jpg"
+                                alt="Servicio de soporte y mantenimiento tecnológico"
+                                width="800"
+                                height="560"
+                                loading="lazy"
+                                decoding="async">
+                        </div>
+
+                        <div class="servicio-contenido">
+                            <span class="servicio-categoria">Soporte</span>
+                            <h3>Soporte y mantenimiento</h3>
+                            <p>
+                                Revisamos el rendimiento de tus equipos,
+                                realizamos mantenimiento preventivo y
+                                solucionamos problemas frecuentes.
+                            </p>
+
+                            <a class="enlace-servicio" href="producto.html?id=soporte">
+                                Solicitar soporte
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================
+             5. GALERÍA
+        ================================================== -->
+        <section class="seccion seccion-oscura" id="galeria">
+            <div class="contenedor">
+
+                <header class="encabezado-seccion encabezado-seccion-claro">
+                    <p class="subtitulo-seccion">Tecnología destacada</p>
+                    <h2>Galería de productos</h2>
+                    <p>
+                        Una selección visual de dispositivos y soluciones
+                        disponibles en NexoraTech.
+                    </p>
+                </header>
+
+                <div class="galeria-contenedor">
+
+                    <figure class="galeria-elemento">
+                        <img
+                            src="image/galeria2.jpg"
+                            alt="Audífonos inalámbricos de alta fidelidad"
+                            width="800"
+                            height="600"
+                            loading="lazy"
+                            decoding="async">
+                        <figcaption>
+                            <span>Audio inteligente</span>
+                            <a class="enlace-producto" href="producto.html?id=audifonos">Ver producto</a>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="galeria-elemento">
+                        <img
+                            src="image/galeria6.jpg"
+                            alt="Computador portátil moderno"
+                            width="800"
+                            height="600"
+                            loading="lazy"
+                            decoding="async">
+                        <figcaption>
+                            <span>Equipos de alto rendimiento</span>
+                            <a class="enlace-producto" href="producto.html?id=laptop">Ver producto</a>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="galeria-elemento">
+                        <img
+                            src="image/galeria3.jpg"
+                            alt="Celular inteligente con aplicaciones en pantalla"
+                            width="800"
+                            height="600"
+                            loading="lazy"
+                            decoding="async">
+                        <figcaption>
+                            <span>Dispositivos inteligentes</span>
+                            <a class="enlace-producto" href="producto.html?id=celular">Ver producto</a>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="galeria-elemento">
+                        <img
+                            src="image/galeria5.jpg"
+                            alt="Gafas de realidad virtual"
+                            width="800"
+                            height="600"
+                            loading="lazy"
+                            decoding="async">
+                        <figcaption>
+                            <span>Realidad virtual</span>
+                            <a class="enlace-producto" href="producto.html?id=gafas-vr">Ver producto</a>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="galeria-elemento">
+                        <img
+                            src="image/galeria4.jpg"
+                            alt="Parlante inteligente para el hogar"
+                            width="800"
+                            height="600"
+                            loading="lazy"
+                            decoding="async">
+                        <figcaption>
+                            <span>Hogar conectado</span>
+                            <a class="enlace-producto" href="producto.html?id=parlante">Ver producto</a>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="galeria-elemento">
+                        <img
+                            src="image/galeria1.jpg"
+                            alt="Reloj inteligente resistente al agua"
+                            width="800"
+                            height="600"
+                            loading="lazy"
+                            decoding="async">
+                        <figcaption>
+                            <span>Accesorios tecnológicos</span>
+                            <a class="enlace-producto" href="producto.html?id=reloj">Ver producto</a>
+                        </figcaption>
+                    </figure>
+
+                </div>
+        </div>
+    </section>
+
+    <!-- =================================================
+         5.1 BENEFICIOS
+         ================================================== -->
+    <section class="seccion seccion-clara beneficios-seccion" id="beneficios">
+        <div class="contenedor">
+
+            <header class="encabezado-seccion">
+                <p class="subtitulo-seccion">Ventajas de comprar con nosotros</p>
+                <h2>Beneficios NexoraTech</h2>
+            </header>
+
+            <div class="beneficios-contenedor">
+
+                <article class="beneficio-bloque">
+                    <div class="beneficio-icono" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 3h15v13H1z"/>
+                            <path d="M16 8h4l3 3v5h-7V8z"/>
+                            <circle cx="5.5" cy="18.5" r="2.5"/>
+                            <circle cx="18.5" cy="18.5" r="2.5"/>
+                        </svg>
+                    </div>
+                    <h3>Envío Rápido</h3>
+                    <p>Recibe tus productos tecnológicos en menos de 24 horas.</p>
+                </article>
+
+                <article class="beneficio-bloque">
+                    <div class="beneficio-icono" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="M9 12l2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <h3>Compra Segura</h3>
+                    <p>Garantía de fábrica y soporte técnico especializado.</p>
+                </article>
+
+                <article class="beneficio-bloque">
+                    <div class="beneficio-icono" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                            <line x1="1" y1="10" x2="23" y2="10"/>
+                        </svg>
+                    </div>
+                    <h3>Pagos Flexibles</h3>
+                    <p>Aceptamos tarjetas de crédito, débito y transferencias.</p>
+                </article>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =================================================
+         6. TESTIMONIOS
+         ================================================== -->
+        <section class="seccion seccion-clara" id="testimonios">
+            <div class="contenedor">
+
+                <header class="encabezado-seccion">
+                    <p class="subtitulo-seccion">Experiencias reales</p>
+                    <h2>Lo que dicen nuestros clientes</h2>
+                    <p>
+                        La confianza de nuestros clientes es parte fundamental
+                        de nuestro trabajo.
+                    </p>
+                </header>
+
+                <div class="testimonios-contenedor">
+
+                    <article class="tarjeta-testimonio">
+                        <div class="estrellas" aria-label="5 de 5 estrellas">
+                            ★★★★★
+                        </div>
+
+                        <blockquote>
+                            “Me orientaron para elegir un computador adecuado
+                            para mis estudios. La atención fue clara, rápida y
+                            muy profesional.”
+                        </blockquote>
+
+                        <footer>
+                            <strong>Camila Torres</strong>
+                            <span>Estudiante</span>
+                        </footer>
+                    </article>
+
+                    <article class="tarjeta-testimonio">
+                        <div class="estrellas" aria-label="5 de 5 estrellas">
+                            ★★★★★
+                        </div>
+
+                        <blockquote>
+                            “Configuraron los equipos de mi emprendimiento y
+                            dejaron todo funcionando correctamente. Excelente
+                            servicio.”
+                        </blockquote>
+
+                        <footer>
+                            <strong>Diego Ramírez</strong>
+                            <span>Emprendedor</span>
+                        </footer>
+                    </article>
+
+                    <article class="tarjeta-testimonio">
+                        <div class="estrellas" aria-label="5 de 5 estrellas">
+                            ★★★★★
+                        </div>
+
+                        <blockquote>
+                            “El soporte fue muy eficiente. Pudieron detectar el
+                            problema de mi equipo y explicarme la solución de
+                            forma sencilla.”
+                        </blockquote>
+
+                        <footer>
+                            <strong>Valeria Gómez</strong>
+                            <span>Cliente particular</span>
+                        </footer>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================
+             7. CONTACTO
+        ================================================== -->
+        <section class="seccion seccion-contacto" id="contacto">
+            <div class="contenedor contacto-contenedor">
+
+                <div class="contacto-informacion">
+
+                    <p class="subtitulo-seccion">Hablemos</p>
+                    <h2>¿Necesitas ayuda tecnológica?</h2>
+
+                    <p>
+                        Completa el formulario y cuéntanos qué producto,
+                        servicio o solución necesitas. Te responderemos a la
+                        brevedad.
+                    </p>
+
+                    <address class="datos-contacto">
+                        <p>
+                            <strong>Dirección:</strong><br>
+                            Av. Tecnología 245, Barranca, Perú
+                        </p>
+
+                        <p>
+                            <strong>Correo:</strong><br>
+                            <a href="mailto:contacto@nexoratech.com">
+                                contacto@nexoratech.com
+                            </a>
+                        </p>
+
+                        <p>
+                            <strong>Teléfono:</strong><br>
+                            <a href="tel:+51987654321">
+                                +51 987 654 321
+                            </a>
+                        </p>
+                    </address>
+
+                </div>
+
+                <!-- Este formulario es visual.
+                     Para enviar datos realmente se necesita backend. -->
+                <form class="formulario-contacto" action="#" method="post" novalidate>
+
+                    <div class="grupo-campos">
+
+                        <div class="campo">
+                            <label for="nombre">Nombre completo</label>
+                            <input
+                                type="text"
+                                id="nombre"
+                                name="nombre"
+                                placeholder="Ej. Juan Pérez"
+                                minlength="3"
+                                autocomplete="name"
+                                required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="correo">Correo electrónico</label>
+                            <input
+                                type="email"
+                                id="correo"
+                                name="correo"
+                                placeholder="Ej. juan@correo.com"
+                                autocomplete="email"
+                                required>
+                        </div>
+
+                    </div>
+
+                    <div class="grupo-campos">
+
+                        <div class="campo">
+                            <label for="telefono">Teléfono</label>
+                            <input
+                                type="tel"
+                                id="telefono"
+                                name="telefono"
+                                placeholder="Ej. +51 987 654 321"
+                                pattern="[0-9+\s\(\)\-]{8,20}"
+                                autocomplete="tel"
+                                required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="asunto">Asunto</label>
+                            <input
+                                type="text"
+                                id="asunto"
+                                name="asunto"
+                                placeholder="Ej. Solicitud de asesoría"
+                                minlength="4"
+                                required>
+                        </div>
+
+                    </div>
+
+                    <div class="campo">
+                        <label for="mensaje">Mensaje</label>
+                        <textarea
+                            id="mensaje"
+                            name="mensaje"
+                            rows="6"
+                            placeholder="Escribe tu consulta..."
+                            minlength="10"
+                            required></textarea>
+                    </div>
+
+                    <button class="boton boton-principal boton-formulario"
+                            type="submit">
+                        Enviar mensaje
+                    </button>
+
+                    <p class="mensaje-formulario" aria-live="polite"></p>
+
+                </form>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================
+         8. PIE DE PÁGINA
+    ====================================================== -->
+    <footer class="pie-pagina">
+        <div class="contenedor pie-contenido">
+
+            <div class="pie-marca">
+                <a class="marca marca-pie" href="#inicio">
+                    <img
+                        src="image/logo.png"
+                        alt=""
+                        width="48"
+                        height="48">
+
+                    <span>NexoraTech</span>
+                </a>
+
+                <p>
+                    Tecnología confiable para construir un futuro más
+                    conectado.
+                </p>
+            </div>
+
+            <div class="pie-columna">
+                <h2>Contacto</h2>
+                <address>
+                    <p>Av. Tecnología 245, Barranca, Perú</p>
+                    <p>
+                        <a href="mailto:contacto@nexoratech.com">
+                            contacto@nexoratech.com
+                        </a>
+                    </p>
+                    <p>
+                        <a href="tel:+51987654321">
+                            +51 987 654 321
+                        </a>
+                    </p>
+                </address>
+            </div>
+
+            <div class="pie-columna">
+                <h2>Redes sociales</h2>
+
+                <ul class="redes-sociales">
+                    <li><a href="#" aria-label="Facebook de NexoraTech">Facebook</a></li>
+                    <li><a href="#" aria-label="Instagram de NexoraTech">Instagram</a></li>
+                    <li><a href="#" aria-label="LinkedIn de NexoraTech">LinkedIn</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="pie-inferior">
+            <div class="contenedor">
+                <p>
+                    &copy; 2026 NexoraTech. Todos los derechos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Visor para ver las imágenes de la galería en grande -->
+    <dialog class="visor" aria-label="Imagen ampliada de la galería">
+        <button class="visor-cerrar" type="button" aria-label="Cerrar">&times;</button>
+
+        <button class="visor-flecha visor-anterior" type="button"
+                aria-label="Imagen anterior">&#8249;</button>
+
+        <figure class="visor-figura">
+            <img class="visor-imagen" alt="">
+            <figcaption class="visor-texto"></figcaption>
+        </figure>
+
+        <button class="visor-flecha visor-siguiente" type="button"
+                aria-label="Imagen siguiente">&#8250;</button>
+    </dialog>
+
+    <!-- Botón para volver al inicio -->
+    <a class="boton-arriba" href="#inicio" aria-label="Volver arriba">&#8593;</a>
+
+    <!-- Archivo de JavaScript -->
+    <script src="script.js"></script>
+    <script src="tienda.js"></script>
+
+</body>
+</html>
